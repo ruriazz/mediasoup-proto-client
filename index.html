@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/typescript.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Conference Prototype</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Main Container -->
+      <div class="container">
+        <!-- Header -->
+        <header class="header">
+          <h1 class="logo">Video Conference Prototype</h1>
+          <div class="room-info">
+            <span id="room-status" class="status">Disconnected</span>
+            <span id="participant-count" class="participant-count">0 participants</span>
+          </div>
+        </header>
+
+        <!-- Join Room Form -->
+        <div id="join-form" class="join-form">
+          <div class="form-card">
+            <h2>Join Video Conference</h2>
+            <div class="form-group">
+              <label for="room-id">Room ID</label>
+              <input type="text" id="room-id" placeholder="Enter room ID..." value="room-123">
+            </div>
+            <div class="form-group">
+              <label for="peer-id">Your Name</label>
+              <input type="text" id="peer-id" placeholder="Enter your name...">
+            </div>
+            <button id="join-btn" class="btn btn-primary">Join Room</button>
+          </div>
+        </div>
+
+        <!-- Video Conference Interface -->
+        <div id="conference-ui" class="conference-ui hidden">
+          <!-- Controls Bar -->
+          <div class="controls-bar">
+            <div class="controls-left">
+              <button id="toggle-video" class="btn btn-control active" title="Toggle Video">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                </svg>
+              </button>
+              <button id="toggle-audio" class="btn btn-control active" title="Toggle Audio">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                </svg>
+              </button>
+              <button id="share-screen" class="btn btn-control" title="Share Screen">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="controls-center">
+              <span id="room-id-display" class="room-id-display"></span>
+            </div>
+            <div class="controls-right">
+              <button id="leave-btn" class="btn btn-danger" title="Leave Room">Leave</button>
+            </div>
+          </div>
+
+          <!-- Video Grid -->
+          <div class="video-grid" id="video-grid">
+            <!-- Local Video -->
+            <div class="video-item local-video">
+              <video id="local-video" autoplay muted playsinline></video>
+              <div class="video-overlay">
+                <span class="peer-name">You</span>
+                <div class="video-controls">
+                  <span class="video-muted hidden">📷</span>
+                  <span class="audio-muted hidden">🔇</span>
+                </div>
+                <span class="speaking-indicator">Speaking</span>
+                <span class="active-speaker-badge">Active Speaker</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Connecting...</p>
+      </div>
+
+      <!-- Error Toast -->
+      <div id="error-toast" class="toast error hidden">
+        <span id="error-message"></span>
+        <button id="close-error" class="close-btn">&times;</button>
+      </div>
+
+      <!-- Success Toast -->
+      <div id="success-toast" class="toast success hidden">
+        <span id="success-message"></span>
+        <button id="close-success" class="close-btn">&times;</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
